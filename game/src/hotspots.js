@@ -29,13 +29,13 @@ export const HOTSPOTS = [
   { id: 'gate', room: 'clock', x: 1078, y: 116, w: 166, h: 254, standX: 1160, name: 'Glasshouse gate' },
   // ---- Glasshouse
   { id: 'doorClock2', room: 'glasshouse', x: 14, y: 138, w: 72, h: 262, standX: 58, name: 'door to the Clock Room' },
-  { id: 'pond', room: 'glasshouse', x: 104, y: 292, w: 282, h: 140, standX: 244, name: 'pond' },
-  { id: 'pot', room: 'glasshouse', x: 418, y: 324, w: 86, h: 92, standX: 461, name: 'clay pot' },
+  { id: 'pond', room: 'glasshouse', x: 104, y: 230, w: 310, h: 202, standX: 244, name: 'pond' },
+  { id: 'pot', room: 'glasshouse', x: 418, y: 272, w: 86, h: 144, standX: 461, name: 'clay pot' },
   { id: 'fountain', room: 'glasshouse', x: 556, y: 168, w: 168, h: 204, standX: 640, name: 'fountain' },
   { id: 'ivy', room: 'glasshouse', x: 756, y: 36, w: 150, h: 236, standX: 830, name: 'ivy' },
   { id: 'littledoor', room: 'glasshouse', x: 792, y: 150, w: 80, h: 196, standX: 832, name: 'little door' },
   { id: 'bench', room: 'glasshouse', x: 884, y: 264, w: 330, h: 104, standX: 1049, name: 'potting bench' },
-  { id: 'cat', room: 'glasshouse', x: 972, y: 224, w: 112, h: 62, standX: 1028, name: 'Biscuit the cat' },
+  { id: 'cat', room: 'glasshouse', x: 972, y: 224, w: 112, h: 86, standX: 1028, name: 'Biscuit the cat' },
 ];
 
 export function hotspotsIn(room) {
@@ -43,7 +43,9 @@ export function hotspotsIn(room) {
 }
 
 export function isAvailable(h) {
-  const ivyCut = flag('ivyCut') || !!G.stars[1];
+  // During Case 2 itself the ivy state is case-local, so replays can cut it again;
+  // in later cases the ivy stays cut for good.
+  const ivyCut = G.caseIndex === 1 ? flag('ivyCut') : (flag('ivyCut') || !!G.stars[1]);
   if (h.id === 'littledoor') return ivyCut;
   if (h.id === 'ivy') return !ivyCut;
   return true;
