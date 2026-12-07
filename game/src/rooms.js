@@ -492,8 +492,8 @@ export function drawGlasshouse(ctx, t) {
   ctx.beginPath(); ctx.arc(640, 208, 8, 0, Math.PI * 2); ctx.fill();
   glow(ctx, 640, 250, 130, '#9fd8e8', 0.14);
 
-  // ivy wall and the little door it hides
-  const cut = flag('ivyCut') || !!G.stars[1];
+  // ivy wall and the little door it hides (case-local during Case 2, so replays regrow it)
+  const cut = G.caseIndex === 1 ? flag('ivyCut') : (flag('ivyCut') || !!G.stars[1]);
   if (!cut) {
     ctx.fillStyle = '#1d4e2e';
     rr(ctx, 748, 30, 166, 252, 18); ctx.fill();
