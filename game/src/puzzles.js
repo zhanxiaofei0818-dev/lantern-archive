@@ -172,8 +172,7 @@ export function activate(id) {
         return out({ lines: [narr('The bell speaks — one clear note that rolls through all three rooms.'), mabel('There. That is the tune. A hundred years, and it still knows it. Look at the workbench, dear. I kept something for a keeper who mends things.')], set: { bellRung: true }, record: 'Rang the mended bell', sound: 'chime' });
       if (ci() === 11 && flag('readNote') && !flag('bellRung2'))
         return out({ lines: [narr('The bell speaks, and somewhere a bottle answers with light.'), mabel('Petal, bell, and clock. She always did like an order of service.')], set: { bellRung2: true }, record: 'Rang the bell for the Keeper', sound: 'chime' });
-      if (ci() === 7 && !flag('bellMended'))
-        return out({ lines: [wren('It would snap before it sang. Mend first, ring second.')], fruitless: true });
+      if (ci() === 7 && !flag('bellMended')) return examine('bellrope');
       return out({ lines: [narr('The bell gives a soft, contented note. Biscuit approves, briefly.')], sound: 'chime' });
     case 'cat':
       if (ci() === 2 && !flag('catFed')) return examine('cat');
@@ -216,7 +215,7 @@ export function useItem(itemId, id) {
       if (ci() === 2 && !flag('haveFish'))
         return out({ lines: [narr('Slow, steady — and the net comes up with one bright, indignant fish.'), wren('Sorry, friend. You are about to be extremely appreciated.')], give: ['fish'], set: { haveFish: true }, record: 'Caught a fish for Biscuit', sound: 'pickup' });
       if (ci() === 9 && !flag('haveCabinetKey'))
-        return out({ lines: [narr('The net rises dripping, and in its mesh: a key, green with pond water and patience.'), wren('The cabinet key. It waited at the bottom all this time.')], give: ['cabinetkey'], set: { haveCabinetKey: true }, record: 'Fished up the cabinet key', sound: 'pickup' });
+        return out({ lines: [narr('The net rises dripping, and in its mesh: a key, green with pond water and patience.'), wren('The cabinet key. It waited at the bottom all this time.')], give: ['cabinetkey'], set: { haveCabinetKey: true, sawGlint: true }, record: 'Fished up the cabinet key', sound: 'pickup' });
       break;
     case 'fish@cat':
       if (ci() === 2 && !flag('catFed'))
