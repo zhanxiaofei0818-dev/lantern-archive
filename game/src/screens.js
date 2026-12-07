@@ -92,6 +92,7 @@ export function drawBoard(ctx, t) {
     ctx.beginPath(); ctx.roundRect(sx + 14, y, 332, 58, 10); ctx.fill();
     ctx.strokeStyle = owned ? '#3f7d52' : PALETTE.panelEdge; ctx.lineWidth = 1.6;
     ctx.beginPath(); ctx.roundRect(sx + 14, y, 332, 58, 10); ctx.stroke();
+    ctx.textAlign = 'left';
     ctx.fillStyle = PALETTE.paper;
     ctx.font = '700 16px Georgia, serif';
     ctx.fillText(item.name, sx + 26, y + 22);
@@ -203,6 +204,7 @@ export function drawJournal(ctx, loreOpen, page = 0) {
     ctx.beginPath(); ctx.roundRect(40, y, 760, 82, 12); ctx.fill();
     ctx.strokeStyle = PALETTE.panelEdge; ctx.lineWidth = 1.6;
     ctx.beginPath(); ctx.roundRect(40, y, 760, 82, 12); ctx.stroke();
+    ctx.textAlign = 'left';
     ctx.fillStyle = PALETTE.goldBright;
     ctx.font = '700 17px Georgia, serif';
     ctx.fillText(CASES[ci].title, 60, y + 28);
@@ -258,6 +260,7 @@ export function drawEnding(ctx, t) {
   ctx.font = 'italic 20px Georgia, serif';
   wrapText(ctx, '“She kept her word, our Keeper. She just needed hands. Yours, dear. Mind the third step — it has opinions, but so do you now.” — Mabel', 340, 286, 600, 28, 3);
   drawStarRow(ctx, 592, 410, Math.min(3, Math.round(totalStars() / 12)), 3, 22);
+  ctx.textAlign = 'center';
   ctx.fillStyle = PALETTE.paper;
   ctx.font = FONT.hud;
   ctx.fillText(`Total stars ${totalStars()}/36 · Coins ${G.coins}¢ · Cases solved ${Object.keys(G.stars).length}/12`, 640, 470);
