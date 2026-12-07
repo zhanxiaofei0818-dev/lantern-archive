@@ -213,6 +213,7 @@ export function drawInventoryStrip(ctx, hoverItem) {
 }
 
 export function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 99) {
+  const prevAlign = ctx.textAlign;
   ctx.textAlign = 'left';
   const words = text.split(' ');
   let line = '';
@@ -222,10 +223,11 @@ export function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 99) {
     if (ctx.measureText(test).width > maxWidth && line) {
       ctx.fillText(line, x, y + lines * lineHeight);
       lines += 1;
-      if (lines >= maxLines) return lines;
+      if (lines >= maxLines) { ctx.textAlign = prevAlign; return lines; }
       line = word;
     } else line = test;
   }
   if (line && lines < maxLines) { ctx.fillText(line, x, y + lines * lineHeight); lines += 1; }
+  ctx.textAlign = prevAlign;
   return lines;
 }
