@@ -14,6 +14,7 @@ export function clearButtons() {
 
 export function button(ctx, x, y, w, h, label, action, opts = {}) {
   const { primary = false, disabled = false, small = false } = opts;
+  const prevAlign = ctx.textAlign;
   ctx.fillStyle = disabled ? '#2c2044' : primary ? '#8a5a1f' : '#3d2a5c';
   ctx.beginPath(); ctx.roundRect(x, y, w, h, 9); ctx.fill();
   ctx.strokeStyle = disabled ? '#4a3566' : primary ? PALETTE.gold : '#8a6fae';
@@ -23,6 +24,7 @@ export function button(ctx, x, y, w, h, label, action, opts = {}) {
   ctx.font = small ? FONT.hudSmall : FONT.hud;
   ctx.textAlign = 'center';
   ctx.fillText(label, x + w / 2, y + h / 2 + (small ? 5 : 6));
+  ctx.textAlign = prevAlign;
   if (!disabled) ui.buttons.push({ x, y, w, h, action });
   return { x, y, w, h };
 }
